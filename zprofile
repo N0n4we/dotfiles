@@ -58,3 +58,7 @@ esac
 
 eval "$(fnm env --shell zsh)"
 eval "$(atuin init zsh)"
+
+source "$HOME/.local/venv/bin/activate"
+
+export EDITOR=vim

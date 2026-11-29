@@ -1,8 +1,8 @@
-#:schema https://jj-vcs.github.io/jj/latest/config-schema.json
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
 
 [user]
-name = "n0n4w3-jj"
-email = "story.botsfordli@gmail.com"
+name = "yingtiankai"
+email = "tiankai.ying@emqx.io"
 
 [ui]
 editor = "vim"
@@ -13,3 +13,6 @@ default-command = "log"
 
 [revsets]
 log = "all()"
+
+[aliases]
+s = [ "squash" ]

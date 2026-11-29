@@ -7,5 +7,10 @@
       "initializationOptions": {},
       "settings": {}
     }
+  },
+  "json.schemaDownload.trustedDomains": {
+    "https://www.schemastore.org": true,
+    "https://biomejs.dev": true,
+    "https://raw.githubusercontent.com": true
   }
 }

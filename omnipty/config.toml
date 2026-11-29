@@ -1,0 +1,215 @@
+# OmniPTY configuration.
+# This file was generated on first run; every value shown is the default.
+# Font and color changes apply live; [shell] and [prompt] changes apply to
+# newly started sessions.
+
+#bell = "none"                # none | sound | visual
+
+[font]
+family      = "JetBrainsMono Nerd Font Mono"
+                              # or a list: the rest are fallbacks for CJK/emoji,
+                              # e.g. ["JetBrainsMono Nerd Font Mono", "Apple Color Emoji"]
+size        = 14.0
+line_height = 1.25
+weight      = "normal"        # normal | medium | bold
+ligatures   = false
+
+[window]
+padding  = { x = 12, y = 8 }
+opacity  = 1.0                # 0.0 - 1.0; < 1.0 makes the whole window's background translucent
+blur     = false              # blur what's behind a translucent window
+titlebar = "hidden"           # native | hidden
+new_tab_directory = "pwd"     # pwd | home — where cmd-t starts
+inactive_pane_opacity   = 1.0 # dim the panes you aren't in (0.5–0.9 typical)
+inactive_window_opacity = 1.0 # dim the whole window when another app is active
+
+[cursor]
+style          = "block"      # block | bar | underline (programs can override via DECSCUSR)
+blink          = true
+blink_interval = 530          # ms per half-cycle
+unfocused      = "hollow"     # hollow | solid | hidden — the cursor in an unfocused pane
+thickness      = 0.15         # bar width / underline height, as a fraction of a cell
+
+[shell]
+# program = "/bin/zsh"        # default: $SHELL
+args           = ["-l"]
+scrollback     = 10000
+option_as_meta = "none"       # none | left | right | both
+                              # (left/right currently behave like "both")
+integration    = true         # OSC 133 markers + silent cd from the file tree.
+                              # Independent of [prompt]: keep your own prompt
+                              # (starship, p10k) and still get integration.
+
+[tree]
+width             = 280
+height            = 50        # % of the drawer for the file tree; workspaces get the rest
+show_hidden       = true
+respect_gitignore = true      # dim gitignored files in the drawer
+indent            = 16
+icons             = true      # nerd-font icons in the drawer
+follow_cwd        = true      # re-root the tree when the shell cd's
+git_status        = true      # colour rows by git state (modified, added, untracked…)
+open_on_startup   = true      # false starts with the drawer hidden (cmd-b shows it)
+
+[editor]
+open_in = "tab"               # tab | split — where a file opens when the focused pane is
+                              # busy (a terminal editor still showing the last file)
+# open_at_line = "myeditor --line {line} {path}"   # for editors OmniPTY doesn't know
+
+[markdown]
+preview_in = "tab"            # tab | split — where a markdown preview opens
+
+# bell = "none"               # none | sound | visual
+# copy_on_select = false      # mouse selection copies to clipboard on release
+
+[status_bar]
+enabled  = true               # native bar showing cwd + git branch/dirty
+position = "bottom"           # top | bottom
+tab      = "number"           # number (2/5) | name — the current-tab chip beside the workspace
+
+[tabs]
+enabled      = true           # show the tab bar (View → Toggle Tab Bar flips it for the session)
+show_numbers = true           # small position number on each tab — the n in cmd-n
+close_last   = "workspace"    # workspace | new_tab — closing a workspace's last tab closes the
+                              # workspace, or leaves it with a fresh tab in your home directory
+
+[notifications]
+enabled             = true    # notify when a command finishes in a pane you aren't watching
+min_duration        = "30s"   # ...if it ran at least this long ("2m", "1.5s", or seconds)
+only_when_unfocused = true    # stay quiet when the pane is focused and the window active
+on_failure_always   = false   # a non-zero exit notifies regardless of duration
+passthrough_osc9    = true    # let programs post notifications (OSC 9 / OSC 777)
+
+[commands]
+track        = true           # the command log: status bar, tab dots, cmd-r history, gutter
+emit_cmdline = true           # the shell sends each command line to OmniPTY (memory only)
+max_entries  = 500
+
+[images]
+enabled      = true           # draw the images programs send (kitty, iTerm2 and sixel)
+memory_limit = 128            # decoded image memory per pane, in MB; past it, images that
+                              # have left the buffer go first, then the least recently drawn
+preview_in   = "tab"          # tab | split — where a picture opened from the tree is shown
+
+[workspaces]
+run_startup_commands = true   # re-run each pane's saved startup command when a pinned
+                              # workspace is restored (skip once: --no-startup-commands,
+                              # or hold shift while OmniPTY launches)
+startup_timeout      = "5s"   # give up on a pane's command if its shell isn't ready by then
+auto_pin             = false  # pin every new workspace as it's created, so it survives restarts
+
+# [crash_reports]             # OmniPTY asks once, on first launch; set this to change your answer
+# enabled = false             # when OmniPTY crashes, send the developer the stack trace,
+                              # version and OS — never anything in your terminal. Also a
+                              # start/stop ping each launch, so crash rates mean something
+
+# [keymap]                    # keystroke = "action id"; see the keybindings docs
+# "cmd-shift-p" = "app::palette"
+# "cmd-d"       = ""          # unbind a default
+
+[keymap]
+"cmd-n" = "workspace::new"
+"ctrl-1" = "workspace::select_1"
+"ctrl-2" = "workspace::select_2"
+"ctrl-3" = "workspace::select_3"
+"ctrl-4" = "workspace::select_4"
+"ctrl-5" = "workspace::select_5"
+"ctrl-6" = "workspace::select_6"
+"ctrl-7" = "workspace::select_7"
+"ctrl-8" = "workspace::select_8"
+"ctrl-9" = "workspace::select_9"
+"ctrl-w h" = ""
+"ctrl-w j" = ""
+"ctrl-w k" = ""
+"ctrl-w l" = ""
+"ctrl-w v" = ""
+"ctrl-w s" = ""
+"ctrl-w shift-v" = ""
+"ctrl-w shift-s" = ""
+"ctrl-w q" = ""
+"ctrl-w w" = ""
+"ctrl-w z" = ""
+"ctrl-w b" = ""
+"ctrl-w o" = ""
+"ctrl-w x" = ""
+"ctrl-w [" = ""
+"ctrl-w ," = ""
+"ctrl-w r" = ""
+"ctrl-w <" = ""
+"ctrl-w >" = ""
+"ctrl-w -" = ""
+"ctrl-w +" = ""
+"ctrl-w =" = ""
+"ctrl-w t" = ""
+"ctrl-w p" = ""
+"ctrl-w shift-t" = ""
+
+[keymap.terminal]
+"ctrl-z" = "terminal::copy_mode"
+
+[keymap.terminal_vi]
+"ctrl-z" = "terminal::copy_mode"
+
+# [[ssh.hosts]]                # colour a pane's border while ssh'd into a matching host
+# match  = "*.prod.example.com"
+# accent = "#f38ba8"
+
+[colors]
+# Presets: catppuccin-mocha | catppuccin-latte | gruvbox-dark | tokyonight
+#          | dracula | nord | solarized-dark | omnipty
+#          | ethereal | everforest | flexoki-light | hackerman | kanagawa
+#          | last-horizon | lumon | lupine | matte-black | miasma | osaka-jade
+#          | retro-82 | ristretto | rose-pine-dawn | solitude | vantablack | white
+preset = "gruvbox-dark"
+# Follow the system appearance instead, switching between two presets:
+# follow_system = true
+# preset_dark   = "catppuccin-mocha"
+# preset_light  = "catppuccin-latte"
+# Any color can override the preset individually:
+# background   = "#11111b"
+# foreground   = "#cdd6f4"
+# cursor       = "#f5e0dc"
+# selection_bg = "#414458"
+# selection_fg = "#cdd6f4"    # text inside a selection; unset keeps each cell's colour
+# black / red / green / yellow / blue / magenta / cyan / white
+# bright_black / bright_red / ... / bright_white
+
+# The prompt is compiled into a zsh init script and injected via ZDOTDIR.
+# Your own ~/.zshrc is sourced first; only PROMPT is overridden.
+# Requires zsh or bash; other shells keep their own prompt.
+[prompt]
+enabled              = false
+separator            = ""   # powerline right arrow
+end                  = ""
+newline_before_input = false
+
+# Segment kinds: cwd | git | exit_status | time | user | host | duration
+#                | text (options.text) | env (options.var)
+[[prompt.segments]]
+kind = "cwd"
+fg   = "#11111b"
+bg   = "#89b4fa"
+bold = true
+options = { style = "truncate_to_repo", max_len = 40 }   # full | truncate_to_repo | basename
+
+[[prompt.segments]]
+kind = "git"
+fg   = "#11111b"
+bg   = "#a6e3a1"
+options = { show_dirty = true, dirty_bg = "#f9e2af", ahead_behind = true }
+
+[[prompt.segments]]
+kind = "exit_status"
+fg   = "#11111b"
+bg   = "#f38ba8"
+options = { hide_on_success = true }
+
+[crash_reports]
+enabled = false
+
+# [[prompt.segments]]
+# kind = "time"
+# options = { format = "%H:%M" }
+
+# [[prompt.segments]]
+# kind = "duration"
