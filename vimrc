@@ -34,6 +34,8 @@ set ignorecase
 set smartcase
 set shortmess+=I
 set laststatus=0
+set title
+let &titlestring = 'vim: %t'
 set background=dark
 
 autocmd VimEnter * call setreg('+', getreg('+'))
