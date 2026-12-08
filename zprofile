@@ -62,3 +62,9 @@ eval "$(atuin init zsh)"
 source "$HOME/.local/venv/bin/activate"
 
 export EDITOR=vim
+
+function update_osc() {
+  printf '\e]2;%s> \a' "$(print -P '%~')"
+}
+add-zsh-hook precmd update_osc
+
